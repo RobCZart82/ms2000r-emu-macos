@@ -15,7 +15,8 @@ A `main` a saját macOS-változat kiadási ága. Minden új hibát, javítást �
 
 | Tétel | Állapot és következő lépés |
 | --- | --- |
-| Párhuzamos pluginbetöltés | Reprodukálva mindkét betöltőben. Másik élő folyamat motorfájlját is törölheti. A célzott javítás és a többfolyamatos regressziós próba v1.0.1 tétel. [Upstream #17](https://github.com/Tuth/ms2000r-emu/pull/17) |
+| Párhuzamos pluginbetöltés | A hibás törlést a [#4](https://github.com/RobCZart82/ms2000r-emu-macos/pull/4) javította. Élő DAW és egyidejű pluginszkennelés még tesztelendő. |
+| ROM-mappa megjegyzése | A JUCE plugin a `~/Library/MS2000R/home.txt`, az önálló alkalmazás a `~/Library/Application Support/MS2000R/home.txt` fájlt használja. Az egyikben választott mappa így hiányozhat a másikból. [Átvételi terv](V1.0.1_ELLENORZES.md#rom-mappa) |
 | DSP fordítói figyelmeztetés | Nyitott. A mellékelt DSP-kód negatív előjeles értékeket tol el bitenként. Javítás előtt a határértékeket és a hangkimenetet ellenőrizni kell. |
 | Kis audiopuffer | Nyitott. A helyi 44,1 kHz / 128 mintás teszten előfordult időtúllépés. Megismétlendő valódi DAW-ban. |
 | Telepítési és hostteszt | Nyitott. A natív Intel CI után is külön tétel a fizikai Intel Mac, az AU felismerése, a DAW-ból visszatöltött projekt és a teljes telepítési próba. |
@@ -29,7 +30,7 @@ A `main` a saját macOS-változat kiadási ága. Minden új hibát, javítást �
 
 ## v1.0.1 javítókiadás
 
-**Állapot:** tervezett. A fő javítás az inkrementális AU/VST3 csomagolás és a párhuzamos betöltés hibája. A [részletes hibavizsgálat és átvételi terv](V1.0.1_ELLENORZES.md) tartalmazza a reprodukciót és a kiadási ellenőrzőlistát. Új hangfunkció nem része ennek a javítókiadásnak.
+**Állapot:** kiadásjelölt készült a `f81d60e` commitból. A fő javítás az inkrementális AU/VST3 csomagolás és a párhuzamos betöltés hibája. A [részletes hibavizsgálat és átvételi terv](V1.0.1_ELLENORZES.md) tartalmazza a reprodukciót és a kiadási ellenőrzőlistát. Új hangfunkció nem része ennek a javítókiadásnak.
 
 1. A kiadási változtatások PR-en keresztül kerülnek a `main` ágra. A [macOS CI](../.github/workflows/macos.yml) külön ARM64 és Intel futást indít.
 2. Mindkét job fordítsa le a VST3-at, az AU-t és a standalone alkalmazást. Ellenőrizze a firmware nélküli VST3-betöltést, a csomagválasztókat, az architektúrát, a célmappákat és a bundle-aláírásokat. A próbacsomagokat a futás mellékletként tárolja.
@@ -41,7 +42,7 @@ A `main` a saját macOS-változat kiadási ága. Minden új hibát, javítást �
 
 Az [upstream #17](https://github.com/Tuth/ms2000r-emu/pull/17) macOS betöltőjavításának elvét alkalmaztuk az AU és VST3 formátumra (forráscommit: `0bb75c9450e737f5c8b3e0967a0a5d04d48b7a09`). A takarítás csak szabályos nevű, kilépett folyamathoz tartozó motorfájlt töröl. A motor első sikertelen megnyitása után ugyanaz a host újra próbálkozhat.
 
-ARM64-en mindkét betöltő megtartotta az élő folyamat és az idegen formátumú jelölőfájlokat, a már kilépett folyamat fájlját pedig törölte. Az AU factory ugyanabban a folyamatban sikeresen újrapróbálkozott a motorfájl visszaállítása után. A ROM-os hárompéldányos VST3 próba és az AU hangteszt lefutott. A végső Intel és ARM64 CI, az élő párhuzamos DAW-próba és a telepítési frissítés még ellenőrzendő.
+ARM64-en mindkét betöltő megtartotta az élő folyamat és az idegen formátumú jelölőfájlokat, a már kilépett folyamat fájlját pedig törölte. Az AU factory ugyanabban a folyamatban sikeresen újrapróbálkozott a motorfájl visszaállítása után. A ROM-os hárompéldányos VST3 próba és az AU hangteszt lefutott. A kiadásjelölt mindkét CI-futása sikeres volt. Az élő párhuzamos DAW-próba és a telepítési frissítés még ellenőrzendő.
 
 ## vcpkg-kompatibilitás – v1.0.1 (2026-11-26)
 
