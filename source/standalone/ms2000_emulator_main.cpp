@@ -4,6 +4,9 @@
 #include "../core/ms2000_runner.h"
 #include "../core/headless_runner.h"
 #include "../core/rom_paths.h"
+#ifdef __APPLE__
+#include "../core/mac_rom_home.h"
+#endif
 #include "../core/crash_dump.h"
 #include "../core/lcd_screenshot.h"
 #include "../core/panel_mp.h"  // fw27.txt: Protocol formalization
@@ -558,7 +561,7 @@ static bool ms2kInAppBundle() { return ms2kExePath().string().find(".app/Content
 // The folder the user chose once (GUI), as the plugin keeps it on Windows (%APPDATA%\MS2000R\home.txt).
 static std::filesystem::path ms2kHomeTxt() {
     const char* h = std::getenv("HOME");
-    return h ? std::filesystem::path(h) / "Library" / "Application Support" / "MS2000R" / "home.txt" : std::filesystem::path();
+    return h ? ms2k::sharedHomeFile(std::filesystem::path(h) / "Library") : std::filesystem::path();
 }
 #endif
 static bool ms2kHomeOk(const std::filesystem::path& d) { return ms2k::hasRoms(d); }   // ROM-PATHS-1: every boot-ROM folder variant
@@ -576,8 +579,8 @@ static bool ms2kFindHome() {
             if (d == d.root_path()) break;
         }
         if (home.empty()) {
-            std::ifstream f(ms2kHomeTxt()); std::string line;
-            if (std::getline(f, line) && ok(fs::path(line))) home = line;
+            if (const char* h = std::getenv("HOME"))
+                home = ms2k::rememberedHome(fs::path(h) / "Library");
         }
         if (home.empty()) if (const char* h = std::getenv("HOME")) if (ok(fs::path(h) / "Documents" / "MS2000R")) home = fs::path(h) / "Documents" / "MS2000R";
     }

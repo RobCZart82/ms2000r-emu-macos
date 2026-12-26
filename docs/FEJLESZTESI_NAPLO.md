@@ -16,7 +16,7 @@ A `main` a saját macOS-változat kiadási ága. Minden új hibát, javítást �
 | Tétel | Állapot és következő lépés |
 | --- | --- |
 | Párhuzamos pluginbetöltés | A hibás törlést a [#4](https://github.com/RobCZart82/ms2000r-emu-macos/pull/4) javította. Élő DAW és egyidejű pluginszkennelés még tesztelendő. |
-| ROM-mappa megjegyzése | A JUCE plugin a `~/Library/MS2000R/home.txt`, az önálló alkalmazás a `~/Library/Application Support/MS2000R/home.txt` fájlt használja. Az egyikben választott mappa így hiányozhat a másikból. [Átvételi terv](V1.0.1_ELLENORZES.md#rom-mappa) |
+| ROM-mappa megjegyzése | A közös mentés elkészült. A beállítások módosítását még valódi DAW-ban is ellenőrizni kell. [Átvételi terv](V1.0.1_ELLENORZES.md#rom-mappa) |
 | DSP fordítói figyelmeztetés | Nyitott. A mellékelt DSP-kód negatív előjeles értékeket tol el bitenként. Javítás előtt a határértékeket és a hangkimenetet ellenőrizni kell. |
 | Kis audiopuffer | Nyitott. A helyi 44,1 kHz / 128 mintás teszten előfordult időtúllépés. Megismétlendő valódi DAW-ban. |
 | Telepítési és hostteszt | Nyitott. A natív Intel CI után is külön tétel a fizikai Intel Mac, az AU felismerése, a DAW-ból visszatöltött projekt és a teljes telepítési próba. |
@@ -49,3 +49,9 @@ ARM64-en mindkét betöltő megtartotta az élő folyamat és az idegen formátu
 Az [upstream #22 hibajelentés](https://github.com/Tuth/ms2000r-emu/issues/22) alapján reprodukáltuk, hogy a macOS CMake automatikusan megpróbálja betölteni a `VCPKG_ROOT` által megadott toolchaint. A javítás az automatikus kiválasztást Windows hostra korlátozza, az ImGui Win32/DX11 függőségeket pedig Windows platformra. A manifest verziója követi az upstream 0.9.10 alapot.
 
 A helyi macOS konfiguráció a javítás előtt hibázott, utána sikerült ugyanazzal a környezeti változóval. Az explicit CMake toolchain továbbra is használható. A GitHub Actions mindkét macOS buildje beállított `VCPKG_ROOT` mellett konfigurál, így ellenőrzi ezt a regressziót. Windows fordítás külön ellenőrzendő.
+
+## Közös ROM-mappa – v1.0.2
+
+A v1.0.0 és a f81d60e kiadásjelölt útvonalkezelése azonos. A külön tárolás korábbi viselkedés. Az új kód az Application Support mappába ment, és a régi pluginbeállítást is olvassa. A v1.0.1 meglévő próbacsomagjai ezt még nem tartalmazzák.
+
+Helyi ARM64 próbán a régi és a közös mentéssel készült nyolc másodperces VST3 render bájtra azonos volt. Az AU hangot adott, az önálló alkalmazás a régi mentésből megtalálta az ékezetes, szóközt tartalmazó mappát. Az automatikus teszt üres, hibás és egyező időbélyegű mentéseket is vizsgál firmware nélkül.
