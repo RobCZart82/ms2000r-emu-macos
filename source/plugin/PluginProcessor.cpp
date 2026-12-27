@@ -23,6 +23,9 @@
 #include <cstdlib>
 #include <filesystem>
 #include "core/rom_paths.h"
+#ifdef __APPLE__
+#include "core/mac_rom_home.h"
+#endif
 #include <cmath>
 
 namespace {
@@ -90,13 +93,26 @@ juce::String missingRoms(const juce::File& d)
     return juce::String(ms2k::missingRoms(std::filesystem::path(d.getFullPathName().toWideCharPointer())));
 }
 // HOME-1 (2026-10-01): the folder picked in Settings, kept for every instance and project
+#if JUCE_MAC
+static std::filesystem::path userLibrary()
+{
+    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getFullPathName().toStdString();
+}
+juce::File homeSetting() { return juce::File(juce::String::fromUTF8(ms2k::sharedHomeFile(userLibrary()).c_str())); }
+#else
 juce::File homeSetting() { return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile("MS2000R").getChildFile("home.txt"); }
+#endif
 
 juce::File findHome()
 {
     juce::StringArray cands;
     if (const char* e = std::getenv("MS2K_HOME"); e && *e) cands.add(e);
+#if JUCE_MAC
+    if (auto saved = ms2k::rememberedHome(userLibrary()); !saved.empty())
+        cands.add(juce::String::fromUTF8(saved.c_str()));
+#else
     if (homeSetting().existsAsFile()) cands.add(homeSetting().loadFileAsString().trim());
+#endif
     cands.add(juce::File::getSpecialLocation(juce::File::userDocumentsDirectory).getChildFile("MS2000R").getFullPathName());
     // PUBLIC-1: the folders above the plugin binary (...\X\VST3\MS2000R.vst3\Contents\x86_64-win\MS2000R.vst3 -> X)
     // MULTI-1: an engine copy runs from %TEMP%; the loader module names the real plugin binary in MS2K_PLUGIN_BINARY

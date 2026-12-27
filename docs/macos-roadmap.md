@@ -17,7 +17,7 @@ Review releases and commits on upstream main, open pull requests, and relevant c
 ## Priorities after the v1.0.1 candidate
 
 1. Finish the [upgrade and DAW checks](V1.0.1_ELLENORZES.md). Keep v1.0.1 focused on regressions.
-2. Adapt only the shared ROM folder handling from [#27](https://github.com/Tuth/ms2000r-emu/pull/27) for v1.0.2 unless upgrade tests show a regression. Our two macOS builds already pass.
+2. Verify the shared ROM folder handling adapted from [#27](https://github.com/Tuth/ms2000r-emu/pull/27) for v1.0.2 unless upgrade tests show a regression. Our two macOS builds already pass.
 3. Test panel resizing before considering latency compensation. Keep DSP changes isolated until audio comparisons are available.
 4. Keep [#29](https://github.com/Tuth/ms2000r-emu/pull/29) outside the MS2000R release plan. It introduces microKORG support across the emulator, interface and plugin wrappers.
 

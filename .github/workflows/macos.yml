@@ -30,6 +30,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check shared and legacy ROM preferences
+        run: |
+          c++ -std=c++17 packaging/test-macos-rom-home.cpp -o "$RUNNER_TEMP/test-home"
+          "$RUNNER_TEMP/test-home" "$(mktemp -d)"
       - name: Build VST3, AU and standalone
         run: |
           test "$(uname -m)" = "$ARCH"
