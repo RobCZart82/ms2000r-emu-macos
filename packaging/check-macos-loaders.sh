@@ -26,7 +26,7 @@ done
     "$build/VST3_multi/MS2000R.vst3" "$scratch/smoke.wav" 48000 512 1
 
 ditto "$build/AU_multi/MS2000R.component" "$scratch/MS2000R.component"
-clang++ -std=c++17 "$scripts/check-au-engine-retry.cpp" -o "$scratch/check-au"
+clang++ -arch "${ARCH:-$(uname -m)}" -std=c++17 "$scripts/check-au-engine-retry.cpp" -o "$scratch/check-au"
 "$scratch/check-au" "$scratch/MS2000R.component"
 
 for directory in MS2000R_engines MS2000R_au_engines; do

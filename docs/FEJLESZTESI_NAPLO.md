@@ -55,3 +55,7 @@ A helyi macOS konfiguráció a javítás előtt hibázott, utána sikerült ugya
 A v1.0.0 és a f81d60e kiadásjelölt útvonalkezelése azonos. A külön tárolás korábbi viselkedés. Az új kód az Application Support mappába ment, és a régi pluginbeállítást is olvassa. A v1.0.1 meglévő próbacsomagjai ezt még nem tartalmazzák.
 
 Helyi ARM64 próbán a régi és a közös mentéssel készült nyolc másodperces VST3 render bájtra azonos volt. Az AU hangot adott, az önálló alkalmazás a régi mentésből megtalálta az ékezetes, szóközt tartalmazó mappát. Az automatikus teszt üres, hibás és egyező időbélyegű mentéseket is vizsgál firmware nélkül.
+
+## macOS fejlesztői eszközök
+
+A [fordítási és tesztelési útmutató](MACOS_DEVELOPMENT.md) ismerteti a közös helyi és CI-szkripteket, valamint a helyi ROM-os hangteszteket.
